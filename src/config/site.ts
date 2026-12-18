@@ -16,7 +16,7 @@ export const navigation: { key: NavKey; href: string }[] = [
 export const footerNavigation = navigation.filter(({ key }) => key !== "about")
 
 /** Inbox that receives the Contact page form ("Book Now") and subscribers. */
-export const contactEmail = "qimamsmart@gmail.com"
+export const contactEmail = "info@qimm-tech.com"
 
 /** Qimam's profiles, and a WhatsApp chat with Qimam's number. */
 export const socialLinks = {

@@ -12,7 +12,7 @@ export type SubscribeState = {
 
 /**
  * The footer's Subscribe form. There's no newsletter service yet, so each
- * new subscriber's address is emailed to the contact inbox through Resend.
+ * new subscriber's address is emailed to the contact inbox (Zoho Mail).
  */
 export async function subscribeToNewsletter(
   _previous: SubscribeState,
