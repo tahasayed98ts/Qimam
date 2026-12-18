@@ -19,24 +19,29 @@ It's optional: on Vercel it defaults to the project's production domain
 
 ### Contact form email
 
-"Book Now" on the Contact page emails qimamsmart@gmail.com
-(`contactEmail` in `src/config/site.ts`) through [Resend](https://resend.com),
-from a server action; replying to the email answers the visitor. The footer's
+"Book Now" on the Contact page emails info@qimm-tech.com
+(`contactEmail` in `src/config/site.ts`) through Zoho Mail's SMTP server, from
+a server action; replying to the email answers the visitor. The footer's
 Subscribe form sends each new subscriber's address to the same inbox the same
 way, as there's no newsletter service yet. Both go through `src/lib/email.ts`.
 
-1. Sign in to Resend with the **qimamsmart@gmail.com** account and create an
-   API key with sending access.
-2. In the Vercel project, add it as the environment variable
-   `RESEND_API_KEY` (Production and Preview), then redeploy. For local
-   testing, put it in `.env.local` (git-ignored).
+1. In Zoho Mail, signed in as **info@qimm-tech.com**, check that SMTP access
+   is on (Settings → Mail Accounts → IMAP/POP/SMTP), then create an
+   app-specific password (Zoho Accounts → Security → App Passwords).
+2. In the Vercel project, add these environment variables (Production and
+   Preview), then redeploy. For local testing, put them in `.env.local`
+   (git-ignored).
 
-Without the key, the Contact form shows a "couldn't be sent" notice with the
-address to email instead, and the Subscribe form asks to try again. Resend's
-shared sender (`onboarding@resend.dev`) only delivers to its account's own
-address, which is why the account must be the qimamsmart one. Once a domain
-is verified in Resend, set `CONTACT_FROM_EMAIL` (e.g.
-`Qimam <website@your-domain.com>`) to send from it.
+   | Variable | Value |
+   | --- | --- |
+   | `ZOHO_SMTP_USER` | `info@qimm-tech.com` |
+   | `ZOHO_SMTP_PASSWORD` | the app-specific password |
+   | `ZOHO_SMTP_HOST` | optional: `smtp.zoho.com` by default; use your account's data centre host, e.g. `smtp.zoho.eu` or `smtp.zoho.in`, if it is not on zoho.com |
+
+Zoho only sends from the signed-in mailbox, so the emails come from
+info@qimm-tech.com to itself, with the visitor as Reply-To. Without the
+variables, the Contact form shows a "couldn't be sent" notice with the
+address to email instead, and the Subscribe form asks to try again.
 
 ## Structure
 
@@ -52,7 +57,7 @@ is verified in Resend, set `CONTACT_FROM_EMAIL` (e.g.
 | `src/components/projects/` | The projects table shared by Home and `/projects`: a category bar over each project's image, name, URL and description, two to a row from 768px (an odd last project gets an empty ruled cell beside it). The URL opens the live site, and one too long for its cell ends in "…". An app shows its store badges in place of the URL (`store-badges.tsx`). Each arrow opens the project's details page, or its live site until it has one. |
 | `src/components/case-study/` | Project details pages (`/projects/[id]`): intro and key facts, screenshots in tinted frames (`showcase.tsx`: Figma's crops, scaled with the frame), overview, context and challenge, approach, and the "A closer look" strip (`gallery-carousel.tsx`, the only client component). |
 | `src/components/articles/` | Articles: the card of `/articles` (photo, title, date, excerpt, and a "Learn More" link once the article has its text), and the article page (`/articles/[slug]`): `article-body.tsx` sets an article's text blocks, `article-toc.tsx` is the sticky sections box that follows the reader (desktop only). |
-| `src/components/contact/` | The Contact form (`/contact`): fields with per-field errors in both languages, refilled after an error. It posts to the server action in `app/[locale]/contact/actions.ts`, which emails it through Resend; the fields' rules live in `src/lib/contact.ts`. |
+| `src/components/contact/` | The Contact form (`/contact`): fields with per-field errors in both languages, refilled after an error. It posts to the server action in `app/[locale]/contact/actions.ts`, which emails it through Zoho Mail; the fields' rules live in `src/lib/contact.ts`. |
 | `src/components/page-backdrop.tsx` | Glow background of the inner pages (CSS gradients fitted to the Figma blurs); About and Services also get its two lower hazes. `page-title.tsx` is their shared centred title. |
 | `src/components/ui/` | shadcn/ui components, customised for the Qimam palette. |
 | `src/content/` | Content data: projects and partner logos (copy for these lives in the dictionaries), and `case-studies/`, one module per project with a details page, holding its screenshots, their Figma framing and its English and Arabic copy (`fitted.ts` holds the framing Tallah, Special, Tawaf and Amr Ali share). `/projects` lists every project; Home features the first four. `articles.ts` lists the articles: slug, date, photo, English and Arabic title and excerpt, and, for articles with a page, their text as headings, paragraphs and lists. |

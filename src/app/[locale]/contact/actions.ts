@@ -9,7 +9,7 @@ import {
 import { emailContactInbox } from "@/lib/email"
 
 /**
- * Sends the Contact page form to the contact inbox through Resend
+ * Sends the Contact page form to the contact inbox through Zoho Mail
  * (`emailContactInbox`). Replying to the email answers the visitor.
  */
 export async function sendContactMessage(
